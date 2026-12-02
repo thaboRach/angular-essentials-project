@@ -3,41 +3,30 @@ import type { AnnualData, InvestmentValues } from './investment.model';
 
 @Injectable({ providedIn: 'root' })
 export class InvestmentResultsService {
-  private initialInvestment: number = 0;
-  private duration: number = 0;
-  private expectedReturn: number = 0;
-  private annualInvestment: number = 0;
-  private annualData: undefined | AnnualData[];
-
-  set investmentValues(data: InvestmentValues) {
-    this.annualInvestment = data.annualInvestment;
-    this.duration = data.duration;
-    this.expectedReturn = data.expectedReturn;
-    this.annualInvestment = data.annualInvestment;
-  }
+  resultsData: undefined | AnnualData[];
 
   calculateInvestmentResults(data: InvestmentValues) {
+    const { initialInvestment, duration, annualInvestment, expectedReturn } =
+      data;
     const annualData = [];
-    let investmentValue = this.initialInvestment;
+    let investmentValue = initialInvestment;
 
-    for (let i = 0; i < this.duration; i++) {
+    for (let i = 0; i < duration; i++) {
       const year = i + 1;
-      const interestEarnedInYear =
-        investmentValue * (this.expectedReturn / 100);
-      investmentValue += interestEarnedInYear + this.annualInvestment;
+      const interestEarnedInYear = investmentValue * (expectedReturn / 100);
+      investmentValue += interestEarnedInYear + annualInvestment;
       const totalInterest =
-        investmentValue - this.annualInvestment * year - this.initialInvestment;
+        investmentValue - annualInvestment * year - initialInvestment;
       annualData.push({
         year: year,
         interest: interestEarnedInYear,
         valueEndOfYear: investmentValue,
-        annualInvestment: this.annualInvestment,
+        annualInvestment: annualInvestment,
         totalInterest: totalInterest,
-        totalAmountInvested:
-          this.initialInvestment + this.annualInvestment * year,
+        totalAmountInvested: initialInvestment + annualInvestment * year,
       });
     }
 
-    return annualData;
+    this.resultsData = annualData;
   }
 }
