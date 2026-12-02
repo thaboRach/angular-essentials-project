@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { InvestmentResultsService } from './investment-results.service';
 
@@ -10,10 +10,12 @@ import { InvestmentResultsService } from './investment-results.service';
   styleUrl: './investment-results.component.css',
 })
 export class InvestmentResultsComponent {
-  // results = input<AnnualData[] | undefined>();
   private investmentResultsService = inject(InvestmentResultsService);
 
-  get results() {
-    return this.investmentResultsService.resultsData;
-  }
+  // get results() {
+  //   return this.investmentResultsService.resultsData;
+  // }
+  // results = this.investmentResultsService.resultsData.asReadonly();
+
+  results = computed(() => this.investmentResultsService.resultsData());
 }
