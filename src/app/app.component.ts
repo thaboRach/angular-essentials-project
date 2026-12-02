@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { HeaderComponent } from './header/header.component';
 import { UserInputComponent } from './user-input/user-input.component';
 import { InvestmentResultsComponent } from './investment-results/investment-results.component';
@@ -14,7 +14,7 @@ import {
   imports: [HeaderComponent, UserInputComponent, InvestmentResultsComponent],
 })
 export class AppComponent {
-  resultsData?: AnnualData[];
+  resultsData = signal<AnnualData[] | undefined>(undefined);
 
   onCalculateInvestmentResults(data: InvestmentValues) {
     const { initialInvestment, duration, annualInvestment, expectedReturn } =
@@ -38,6 +38,6 @@ export class AppComponent {
       });
     }
 
-    this.resultsData = annualData;
+    this.resultsData.set(annualData);
   }
 }
